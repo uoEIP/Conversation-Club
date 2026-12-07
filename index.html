@@ -325,6 +325,20 @@ a{color:inherit}
 .spmodal-pic svg{width:100%;height:auto;max-height:44vh;display:block}
 .spmodal-hide{margin-top:15px;width:100%;font-family:var(--font-d);font-weight:600;font-size:1rem;background:var(--ink);color:var(--paper);border:none;border-radius:999px;padding:12px;cursor:pointer}
 
+/* XMAS STARTING CLUES */
+.clues{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:4px}
+.cluecard{background:var(--bg2);border:2.5px solid var(--cc);border-radius:18px;padding:14px 12px;cursor:pointer;text-align:center;color:var(--paper);font:inherit;box-shadow:4px 4px 0 var(--shadow);transition:transform .12s}
+.cluecard:hover{transform:translateY(-3px)}
+.cluecard .cl-logo{width:74px;height:74px;margin:0 auto}
+.cluecard .cl-logo svg{width:100%;height:100%;display:block}
+.cluecard .cl-team{font-family:var(--font-d);font-weight:600;font-size:1rem;margin-top:5px;color:var(--paper)}
+.cl-badge{display:inline-block;font-family:var(--font-d);font-weight:600;font-size:.72rem;background:var(--cc);color:#fff;padding:2px 11px;border-radius:999px;margin-top:5px}
+.cluecard .cl-tap{font-size:.74rem;color:#C9B4DE;margin-top:5px}
+.cluecard.open .cl-tap{display:none}
+.cluecard .cl-clue{max-height:0;overflow:hidden;opacity:0;transition:max-height .4s ease,opacity .3s ease,margin .3s}
+.cluecard.open .cl-clue{max-height:280px;opacity:1;margin-top:9px}
+.cl-clue-inner{background:var(--cc);color:#fff;border-radius:12px;padding:11px 13px;font-size:.93rem;line-height:1.45;font-family:var(--font-b)}
+
 /* OUTRO */
 .outro{background:linear-gradient(135deg,var(--violet),var(--pink));border:3.5px solid var(--ink);border-radius:26px;padding:36px 26px;text-align:center;box-shadow:8px 8px 0 var(--shadow)}
 .outro h2{color:var(--paper);font-size:clamp(1.4rem,4.5vw,2rem)}
@@ -600,7 +614,20 @@ function buildSecret(a){
   w.querySelectorAll('.spcard').forEach(b=>b.addEventListener('click',()=>openSecret(b.dataset.pic)));
   return w;
 }
-const BUILD={pick:buildPick,rounds:buildRounds,bingo:buildBingo,wheel:buildWheel,slot:buildSlot,reveal:buildReveal,checklist:buildChecklist,flip:buildFlip,guide:buildGuide,note:buildNote,envelope:buildEnvelope,scripts:buildScripts,groups:buildGroups,puzzle:buildPuzzle,lock:buildLock,secret:buildSecret};
+const SANTA_LOGOS={
+ elf:`<svg viewBox="0 0 100 100"><path d="M50 10 C34 22 24 50 19 74 L81 74 C76 50 66 22 50 10 Z" fill="#1E7A46" stroke="#0d4f2b" stroke-width="2.5"/><path d="M50 10 C58 20 60 30 58 42" fill="none" stroke="#166637" stroke-width="2"/><circle cx="50" cy="9" r="6.5" fill="#FFD23F" stroke="#B07A0C" stroke-width="2"/><rect x="15" y="73" width="70" height="13" rx="6" fill="#fff" stroke="#0d4f2b" stroke-width="2.5"/></svg>`,
+ reindeer:`<svg viewBox="0 0 100 100"><path d="M40 42 L31 20 M31 29 L21 23 M31 29 L27 15" fill="none" stroke="#6b3f1f" stroke-width="3.2" stroke-linecap="round"/><path d="M60 42 L69 20 M69 29 L79 23 M69 29 L73 15" fill="none" stroke="#6b3f1f" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="50" cy="60" rx="27" ry="25" fill="#A5673F" stroke="#6b3f1f" stroke-width="2.5"/><ellipse cx="26" cy="54" rx="8" ry="11" fill="#8a5330" stroke="#6b3f1f" stroke-width="2"/><ellipse cx="74" cy="54" rx="8" ry="11" fill="#8a5330" stroke="#6b3f1f" stroke-width="2"/><circle cx="42" cy="57" r="3.2" fill="#2b1a0e"/><circle cx="58" cy="57" r="3.2" fill="#2b1a0e"/><circle cx="50" cy="71" r="7.5" fill="#E53935" stroke="#a52020" stroke-width="2"/></svg>`,
+ snowman:`<svg viewBox="0 0 100 100"><circle cx="50" cy="67" r="23" fill="#fff" stroke="#9db4c0" stroke-width="2.5"/><circle cx="50" cy="35" r="16" fill="#fff" stroke="#9db4c0" stroke-width="2.5"/><rect x="33" y="19" width="34" height="6" rx="2" fill="#243b4a"/><rect x="38" y="4" width="24" height="16" fill="#243b4a"/><rect x="38" y="13" width="24" height="5" fill="#C62828"/><circle cx="45" cy="33" r="2.3" fill="#243b4a"/><circle cx="55" cy="33" r="2.3" fill="#243b4a"/><path d="M50 37 L64 40 L50 43 Z" fill="#FF8A3D" stroke="#d9701f" stroke-width="1"/><path d="M34 48 Q50 56 66 48" stroke="#C62828" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="50" cy="62" r="2.3" fill="#243b4a"/><circle cx="50" cy="72" r="2.3" fill="#243b4a"/></svg>`,
+ tree:`<svg viewBox="0 0 100 100"><rect x="44" y="82" width="12" height="13" fill="#6b3f1f"/><path d="M50 15 L69 41 L31 41 Z" fill="#1E7A46" stroke="#0d4f2b" stroke-width="1.5"/><path d="M50 32 L77 60 L23 60 Z" fill="#1E7A46" stroke="#0d4f2b" stroke-width="1.5"/><path d="M50 50 L83 83 L17 83 Z" fill="#1E7A46" stroke="#0d4f2b" stroke-width="1.5"/><path d="M50 4 l3.2 6.8 7.4 .8 -5.5 5 1.5 7.3 -6.6 -3.7 -6.6 3.7 1.5 -7.3 -5.5 -5 7.4 -.8 z" fill="#FFD23F" stroke="#B07A0C" stroke-width="1"/><circle cx="42" cy="54" r="2.8" fill="#C62828"/><circle cx="60" cy="72" r="2.8" fill="#45B7FF"/><circle cx="50" cy="44" r="2.8" fill="#C62828"/><circle cx="38" cy="78" r="2.8" fill="#FFD23F"/></svg>`,
+ snowflake:`<svg viewBox="0 0 100 100"><g stroke="#1565C0" stroke-width="3.4" stroke-linecap="round" fill="none"><line x1="50" y1="12" x2="50" y2="88"/><line x1="17" y1="31" x2="83" y2="69"/><line x1="83" y1="31" x2="17" y2="69"/><path d="M50 12 L44 20 M50 12 L56 20 M50 88 L44 80 M50 88 L56 80"/><path d="M17 31 L17 40 M17 31 L26 31 M83 69 L83 60 M83 69 L74 69"/><path d="M83 31 L74 31 M83 31 L83 40 M17 69 L26 69 M17 69 L17 60"/><circle cx="50" cy="50" r="5" fill="#45B7FF" stroke="none"/></g></svg>`
+};
+function buildClues(a){
+  const cards=(a.cards||[]).map(c=>`<button type="button" class="cluecard" style="--cc:${c.color}"><div class="cl-logo">${SANTA_LOGOS[c.key]||''}</div><div class="cl-team">${c.team}</div><div class="cl-badge">Clue 1</div><div class="cl-tap">tap to reveal 👇</div><div class="cl-clue"><div class="cl-clue-inner">${c.clue}</div></div></button>`).join('');
+  const w=$(`<div class="act"><div class="act-h">${a.icon||'🔎'} ${a.title}</div>${a.sub?`<div class="act-sub">${a.sub}</div>`:''}<div class="clues">${cards}</div></div>`);
+  w.querySelectorAll('.cluecard').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('open')));
+  return w;
+}
+const BUILD={pick:buildPick,rounds:buildRounds,bingo:buildBingo,wheel:buildWheel,slot:buildSlot,reveal:buildReveal,checklist:buildChecklist,flip:buildFlip,guide:buildGuide,note:buildNote,envelope:buildEnvelope,scripts:buildScripts,groups:buildGroups,puzzle:buildPuzzle,lock:buildLock,secret:buildSecret,clues:buildClues};
 
 /* ---------- THE 11 WEEKS ---------- */
 const WEEKS=[
@@ -708,15 +735,18 @@ const WEEKS=[
   {type:"puzzle",icon:"🎉",title:"The Reveal",q:"Who stole the Conversation Club snacks?",answer:"It was <b>🧁 Bailey the Baker!</b> The empty pizza box was in Bailey's bag — and those cheesy fingerprints matched. Prof. Nibbles only LIED about the library because he was secretly napping… not a crime, just embarrassing! 😴 Case closed, detectives. 🕵️",ansLabel:"🔓 Reveal the culprit"},
   {type:"groups",icon:"👥",title:"How to investigate — pick your group size",small:"Run one shared case. A facilitator reveals the clues and plays the suspects while everyone questions them and solves it together.",big:"Split into detective teams of 3–4. Same case, clues released one round at a time. Each team makes its own final accusation, then everyone compares."}]},
 
-{n:11,stage:"Finale",emoji:"🔐",color:"var(--pink)",title:"The Great Escape!",short:"Escape room!",vibe:"You're locked in the Conversation Club! Solve four puzzles, find the secret code, and talk your way out — together. (Don't worry, nobody's really locked in.)",acts:[
-  {type:"note",icon:"🚨",title:"URGENT: Lockdown!",text:"“Conversation Club has been locked down. You have 60 minutes to escape. Solve all four challenges to find the final code. Good luck.” Work together — talking is the only way out!",tags:["1️⃣ The Missing Word","2️⃣ The Secret Message","3️⃣ The Witnesses","4️⃣ The Final Lock"]},
-  {type:"puzzle",icon:"1️⃣",title:"Puzzle 1 · The Missing Word",q:"I am a number. I am how many days are in one week. <b>What number am I?</b>",hint:"Monday, Tuesday, Wednesday… keep counting! 📅",answer:"A week has <b>7 days</b>. ➡️ Your first digit is <b>7</b>.",ansLabel:"🔓 Reveal digit 1"},
-  {type:"puzzle",icon:"2️⃣",title:"Puzzle 2 · The Secret Message",q:"Unscramble this word — it's a number: <b>E · R · H · T · E</b>",hint:"It comes after 2 and before 4… 🔢",answer:"The word is <b>THREE</b>. ➡️ Your second digit is <b>3</b>.",ansLabel:"🔓 Reveal digit 2"},
-  {type:"puzzle",icon:"3️⃣",title:"Puzzle 3 · The Witnesses",q:"Two witnesses saw the escape! 👁️ Witness A: “a RED door and 4 keys.” 👁️ Witness B: “a BLUE door and 4 keys.” <b>What do they AGREE on?</b>",hint:"Ignore what's different (the colour). Find the number they BOTH say.",answer:"They disagree on the door colour — but both say <b>4 keys</b>. ➡️ Your third digit is <b>4</b>.",ansLabel:"🔓 Reveal digit 3"},
-  {type:"puzzle",icon:"4️⃣",title:"Puzzle 4 · The Final Lock",q:"Add your first three digits together: <b>7 + 3 + 4 = ?</b> Then take the LAST digit of your total.",hint:"7 + 3 + 4 = 14. What's the last digit of 14?",answer:"7 + 3 + 4 = 14, and the last digit is <b>4</b>. ➡️ Your fourth digit is <b>4</b>. The full code is <b>7 · 3 · 4 · 4</b>!",ansLabel:"🔓 Reveal digit 4"},
-  {type:"lock",icon:"🔐",title:"The Final Lock",sub:"Set the dials to your 4-digit code, then hit UNLOCK. (Solved the puzzles? You've got this!)",code:"7344",success:"🎉 CONGRATULATIONS! 🎉<br>You've escaped the Conversation Club.<br>Unfortunately… your English is coming with you. 😄",fail:"🔒 Not yet! Double-check your four digits and try again."},
-  {type:"groups",icon:"👥",title:"How to run it — pick your group size",small:"One cooperative mission. Everyone solves the puzzles together, with facilitators as game hosts and teammates.",big:"Several teams of 3–4, all with the same clues. Race if you like — but every team gets to finish and escape."},
-  {type:"note",icon:"💛",title:"The Celebration",text:"You made it! Take an optional group photo 📸, give yourselves a round of applause, and say your goodbyes. Thank you for every conversation this term — you showed up, said hi, and saw what happened. 🎉"}]},
+{n:11,stage:"Finale",emoji:"🎄",color:"#FF4D5E",title:"Santa's Missing Presents",short:"Scavenger hunt!",vibe:"Oh no — Santa's presents are hidden somewhere in the resource centre! Follow your team's trail of riddles, solve them together, and save Christmas. 🎅🎁",acts:[
+  {type:"reveal",icon:"🎁",title:"Warm-up · Guess the Christmas Object",sub:"Tap for an object, then describe it WITHOUT saying its name — everyone else guesses!",btn:"🎁 New object",lead:"Tap for a Christmas object 👇",confetti:true,pool:["🎄 Christmas tree", "⛄ Snowman", "🎅 Santa", "🦌 Reindeer", "🎁 Present", "🔔 Bell", "❄️ Snowflake", "🧦 Stocking", "🕯️ Candle", "⭐ Star", "🍪 Gingerbread", "🛷 Sleigh"]},
+  {type:"note",icon:"💬",title:"Helpful phrases",text:"Describing: “It looks like…” · “It is made of…” · “People use it to…” · “You usually see it when…”   Guessing: “Is it used indoors?” · “Does it have…?” · “Can you give us another hint?”"},
+  {type:"note",icon:"🎄",title:"Santa's Missing Presents!",text:"Santa has lost his Christmas presents somewhere in the resource centre — and he needs YOUR help! 🎅 Your team has its own Christmas symbol. Find all five hidden clues marked with your symbol, solve the final riddle, and claim your presents. Your first clue is below — solve it together to begin!"},
+  {type:"clues",icon:"🔎",title:"Find your team — tap for your first clue!",sub:"Each team starts in a different place. Tap your symbol!",cards:[
+    {key:"elf",team:"Team Elf",color:"#1E7A46",clue:"Hundreds of stories are waiting to be opened. Find the place where they live."},
+    {key:"reindeer",team:"Team Reindeer",color:"#C62828",clue:"Roll the dice, move your pieces and try to win! Where should you go?"},
+    {key:"snowman",team:"Team Snowman",color:"#1565C0",clue:"Find the place where you can type, click and explore the internet."},
+    {key:"tree",team:"Team Christmas Tree",color:"#2EA85A",clue:"Do you enjoy watching movies? Find the place where movies are kept in small plastic cases."},
+    {key:"snowflake",team:"Team Snowflake",color:"#6A3FA0",clue:"Find the place where students sit together, work and share ideas."}]},
+  {type:"note",icon:"📜",title:"Hunt rules",text:"Stay with your team · Talk about every clue in English · Only take clues with YOUR symbol (leave other teams' clues exactly where you found them!) · Collect them in order · You can ask Santa's helpers for up to 3 hints · Bring all five clues back to Santa's Workshop to claim your presents!"},
+  {type:"note",icon:"🎄",title:"Merry Christmas & thank you!",text:"That's a wrap on Conversation Club! 🎉 Thank you for showing up, saying hi, and seeing what happened all semester. Happy holidays — we'll see you next year! ❄️"}]},
 ];
 
 /* short summaries shown when a plan card is tapped */
@@ -731,7 +761,7 @@ const SUMMARIES={
  8:"Describe and draw! A describer sees a secret picture (only on their screen) and explains it step by step while everyone draws — then reveal and compare the funny results. No drawing skill needed.",
  9:"Reveal a ridiculous “Would You Rather,” pick a side, say why, and try to make someone switch. Sentence helpers included — a reason is all you need.",
  10:"A funny whodunnit: someone stole the snacks. Question four suspects, follow the clues round by round, and make your accusation before the big reveal.",
- 11:"The finale! You're “locked in” — crack four quick puzzles to find the secret code, open the lock together, and escape. Then celebrate the term.",
+ 11:"The festive finale! A Christmas scavenger hunt — each team follows its own trail of riddles to find Santa's missing presents hidden around the room. Warm up by guessing Christmas objects, then race back to Santa's Workshop.",
 };
 const weeksBox=document.getElementById('weeks'),navInner=document.getElementById('wknav-inner'),planGrid=document.getElementById('plan-grid'),planDetail=document.getElementById('plan-detail');
 function showPlan(w,card){
